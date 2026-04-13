@@ -1,0 +1,62 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("customer") // "customer", "admin", "driver"
+  createdAt DateTime @default(now())
+  
+  orders       Order[] @relation("CustomerOrders")
+  driverOrders Order[] @relation("DriverOrders")
+}
+
+model Service {
+  id          String   @id @default(uuid())
+  name        String   @unique // e.g., "Wash & Fold"
+  description String?
+  price       Float
+  
+  orderItems OrderItem[]
+}
+
+model Order {
+  id              String   @id @default(uuid())
+  status          String   @default("pending") // pending, washing, out_for_delivery, completed
+  pickupDate      DateTime?
+  deliveryAddress String?
+  total           Float    @default(0.0)
+  createdAt       DateTime @default(now())
+
+  customerId      String
+  customer        User     @relation("CustomerOrders", fields: [customerId], references: [id])
+  
+  driverId        String?
+  driver          User?    @relation("DriverOrders", fields: [driverId], references: [id])
+
+  items           OrderItem[]
+}
+
+model OrderItem {
+  id        String  @id @default(uuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id])
+  
+  serviceId String
+  service   Service @relation(fields: [serviceId], references: [id])
+  
+  quantity  Int     @default(1)
+}

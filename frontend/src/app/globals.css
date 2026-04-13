@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #f4ebe1; /* Tan background from home page */
+    --foreground: #1e293b;
+    
+    --primary: #1e293b; 
+    --primary-hover: #0f172a;
+    --primary-foreground: #ffffff;
+    
+    --secondary: #e2e8f0;
+    --secondary-foreground: #0f172a;
+    
+    --accent: #64748b;
+    --accent-foreground: #ffffff;
+
+    --font-inter: 'Inter', sans-serif;
+    --font-outfit: 'Outfit', sans-serif;
+  }
+
+  .dark {
+    --background: #0f172a;
+    --foreground: #f8fafc;
+    
+    --primary: #cbd5e1;
+    --primary-hover: #f1f5f9;
+    --primary-foreground: #0f172a;
+    
+    --secondary: #1e293b;
+    --secondary-foreground: #e2e8f0;
+    
+    --accent: #94a3b8;
+    --accent-foreground: #0f172a;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-slate-200 dark:border-slate-800;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-slate-300/50 selection:text-slate-900 dark:selection:text-slate-100 transition-colors duration-300;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+/* Glassmorphism utilities */
+.glass {
+  @apply bg-white/50 dark:bg-slate-900/50 backdrop-blur-md border border-white/20 dark:border-slate-800/50 shadow-sm;
+}
